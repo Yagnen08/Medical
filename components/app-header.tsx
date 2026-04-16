@@ -73,7 +73,7 @@ export function AppHeader({ title, subtitle }: AppHeaderProps) {
   return (
     <header className="sticky top-0 z-40 w-full glass border-b border-border/50">
       {/* Top Bar */}
-      <div className="flex items-center justify-between px-4 lg:px-8 py-3 max-w-[1600px] mx-auto">
+      <div className="flex items-center justify-between px-4 lg:px-8 py-3 max-w-[1600px] mx-auto animate-in fade-in slide-in-from-top-4 duration-500">
         
         {/* Left Section: Logo & Branding */}
         <div className="flex items-center gap-3">
@@ -159,7 +159,7 @@ export function AppHeader({ title, subtitle }: AppHeaderProps) {
       </div>
 
       {/* Secondary Nav Bar */}
-      <nav className="hidden lg:flex items-center justify-center gap-2 py-2.5 border-t border-border/30 px-8">
+      <nav className="hidden lg:flex items-center justify-center gap-2 py-2.5 border-t border-border/30 px-8 animate-in slide-in-from-top-4 duration-500 delay-200 fill-mode-both">
         {navItems.map((item) => {
           const isActive = pathname === item.href
           const Icon = item.icon

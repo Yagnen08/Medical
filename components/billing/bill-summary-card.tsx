@@ -21,7 +21,7 @@ export function BillSummaryCard({
   onSaveDraft,
 }: BillSummaryCardProps) {
   return (
-    <div className="premium-card overflow-hidden sticky top-24">
+    <div className="premium-card overflow-hidden sticky top-24 animate-in fade-in slide-in-from-right-8 duration-700 fill-mode-both hover:-translate-y-1 transition-transform">
       <div className="bg-primary/5 p-6 border-b border-primary/10">
         <h3 className="text-lg font-bold text-primary flex items-center gap-2">
           <Receipt className="w-5 h-5" />

@@ -4,7 +4,20 @@ import { Package, AlertTriangle, Clock, TrendingUp } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 
-const metrics = [
+type MetricBadgeVariant = "destructive" | "warning" | "success"
+
+interface Metric {
+  label: string
+  value: string
+  icon: any
+  change?: string | null
+  badge?: {
+    text: string
+    variant: MetricBadgeVariant
+  }
+}
+
+const metrics: Metric[] = [
   {
     label: "Total Stock Value",
     value: "₹4,82,300",
@@ -15,29 +28,38 @@ const metrics = [
     label: "Expiry Risk (30 days)",
     value: "₹18,500",
     icon: AlertTriangle,
-    badge: { text: "8 items", variant: "destructive" as const },
+    badge: { text: "8 items", variant: "destructive" },
   },
   {
     label: "Slow Moving (90+ days)",
     value: "₹31,200",
     icon: Clock,
-    badge: { text: "12 items", variant: "warning" as const },
+    badge: { text: "12 items", variant: "warning" },
   },
   {
     label: "Monthly Savings",
     value: "₹6,240",
     icon: TrendingUp,
-    badge: { text: "+18%", variant: "success" as const },
+    badge: { text: "+18%", variant: "success" },
   },
 ]
 
 export function MetricCards() {
   return (
     <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-      {metrics.map((metric) => (
-        <div key={metric.label} className="premium-card p-5 lg:p-6 group cursor-default">
+      {metrics.map((metric, index) => (
+        <div 
+          key={metric.label} 
+          className={cn(
+            "premium-card p-5 lg:p-6 group cursor-default animate-in fade-in slide-in-from-bottom-8 duration-700 fill-mode-both",
+            index === 0 && "delay-100",
+            index === 1 && "delay-200",
+            index === 2 && "delay-300",
+            index === 3 && "delay-400"
+          )}
+        >
           <div className="flex items-center justify-between mb-4">
-            <div className="p-3 bg-primary/10 rounded-2xl group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
+            <div className="p-3 bg-primary/10 rounded-2xl group-hover:bg-primary group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
               <metric.icon className="w-5 h-5 lg:w-6 lg:h-6 text-primary group-hover:text-primary-foreground transition-colors" />
             </div>
             {metric.badge && (
